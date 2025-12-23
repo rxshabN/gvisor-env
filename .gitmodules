@@ -1,0 +1,3 @@
+[submodule "env/gvisor"]
+	path = env/gvisor
+	url = https://github.com/google/gvisor.git

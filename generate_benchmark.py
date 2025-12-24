@@ -111,7 +111,7 @@ def main():
         }
         benchmark_tasks.append(task)
 
-    output_file = "gvisor_benchmark.json"
+    output_file = "gvisor_benchmark1.json"
     with open(output_file, "w") as f:
         json.dump(benchmark_tasks, f, indent=2)
 

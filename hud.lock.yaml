@@ -1,0 +1,125 @@
+version: '1.3'
+images:
+  local: gvisor-env:0.1.0
+  full: gvisor-env:0.1.0@sha256:1035b4099c9b7db57985ea5a2c9ef5dc79d01d0ea7c6de6bafe40930b1bb414f
+  pushed: null
+build:
+  generatedAt: 2025-12-24T11:31:29.489444+00:00Z
+  hudVersion: 0.5.0
+  directory: gvisor-env
+  version: 0.1.0
+  sourceHash: aadd7e22c6d9c35ab1cf95c9126919cd692a8e1e2be4af12731a828af49f98a5
+  baseImage: ubuntu:24.04
+  platform: linux/amd64
+  sourceFiles:
+  - Dockerfile
+  - pyproject.toml
+environment:
+  initializeMs: 2622
+  toolCount: 5
+  runtime:
+    python: 3.12.3
+    cuda: null
+    cudnn: null
+    pytorch: null
+  internalToolCount: 0
+  variables:
+    _note: You can edit this section to add or modify environment variables. Provided
+      variables will be used when running the environment.
+    required:
+    - ANTHROPIC_API_KEY
+    - HUD_API_KEY
+    - HUD_CLIENT_TIMEOUT
+    - OPENAI_API_KEY
+tools:
+- name: _hud_submit
+  description: "Submit the agent's answer for a scenario's evaluate phase.\n\nInternal\
+    \ tool - called by Environment.submit() on connected hubs.\n\nArgs:\n    scenario:\
+    \ Name of the scenario (without env prefix)\n    answer: The agent's answer/result\
+    \ to submit"
+  inputSchema:
+    properties:
+      scenario:
+        type: string
+      answer:
+        type: string
+    required:
+    - scenario
+    - answer
+    type: object
+- name: str_replace_editor
+  description: Edit files using string replacement. Use absolute paths.
+  inputSchema:
+    properties:
+      command:
+        enum:
+        - view
+        - create
+        - str_replace
+        - insert
+        - undo_edit
+        type: string
+      path:
+        type: string
+      file_text:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+      view_range:
+        anyOf:
+        - items:
+            type: integer
+          type: array
+        - type: 'null'
+        default: null
+      old_str:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+      new_str:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+      insert_line:
+        anyOf:
+        - type: integer
+        - type: 'null'
+        default: null
+    required:
+    - command
+    - path
+    type: object
+- name: bash
+  description: Run bash commands. Use 'bazel build' and 'bazel test' for gVisor.
+  inputSchema:
+    properties:
+      command:
+        type: string
+      restart:
+        default: false
+        type: boolean
+    required:
+    - command
+    type: object
+- name: setup_problem
+  description: Initialize the environment (Time Travel + Build Config).
+  inputSchema:
+    properties:
+      problem_id:
+        description: Task ID
+        type: string
+    required:
+    - problem_id
+    type: object
+- name: grade_problem
+  description: Run Bazel tests and return the grade.
+  inputSchema:
+    properties:
+      problem_id:
+        type: string
+    required:
+    - problem_id
+    type: object

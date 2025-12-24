@@ -10,7 +10,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 INPUT_FILE = "hud_tasks.json"
-OUTPUT_FILE = "src/hud_controller/extractors/gvisor_tasks.py"
+OUTPUT_FILE = "src/hud_controller/extractors/gvisor_tasks1.py"
 
 def generate_tasks():
     if not os.path.exists(INPUT_FILE):

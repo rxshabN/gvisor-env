@@ -3,10 +3,10 @@ FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y \
-    git sudo \
+    git \
+    sudo \
     curl \
     wget \
-    golang-go \
     build-essential \
     ca-certificates \
     python3 \
@@ -14,18 +14,30 @@ RUN apt-get update && apt-get install -y \
     python3-venv \
     apt-transport-https \
     gnupg \
+    clang \
+    llvm \
+    libbpf-dev \
+    gcc-aarch64-linux-gnu \
+    g++-aarch64-linux-gnu \
+    libc6-dev-arm64-cross \
+    libc6-dev-i386 \
+    linux-headers-generic \
     && rm -rf /var/lib/apt/lists/*
+
+RUN curl -L https://go.dev/dl/go1.22.5.linux-amd64.tar.gz -o go.tar.gz && \
+    tar -C /usr/local -xzf go.tar.gz && \
+    rm go.tar.gz
+
+ENV PATH=$PATH:/usr/local/go/bin:/usr/local/bin
 
 RUN curl -fsSL https://github.com/bazelbuild/bazelisk/releases/download/v1.19.0/bazelisk-linux-amd64 -o /usr/local/bin/bazel && \
     chmod +x /usr/local/bin/bazel
 
-RUN go version && bazel --version
-
-RUN GOBIN=/usr/local/bin go install gotest.tools/gotestsum@latest
+RUN go install gotest.tools/gotestsum@latest
 
 ENV GOPATH=/home/ubuntu/go
 ENV GOCACHE=/home/ubuntu/.cache/go-build
-ENV PATH=$PATH:$GOPATH/bin:/usr/local/go/bin
+ENV PATH=$PATH:$GOPATH/bin
 ENV HOME=/home/ubuntu
 
 RUN mkdir -p $GOPATH $GOCACHE && \
@@ -33,7 +45,8 @@ RUN mkdir -p $GOPATH $GOCACHE && \
 
 COPY . /evaluation
 WORKDIR /evaluation
-RUN pip install --break-system-packages -e . --no-cache-dir
+
+RUN pip install --break-system-packages --no-cache-dir -e .
 
 RUN git config --system user.email "agent@evaluation.local" && \
     git config --system user.name "Evaluation Agent" && \

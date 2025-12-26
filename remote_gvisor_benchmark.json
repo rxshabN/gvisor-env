@@ -1,0 +1,272 @@
+[
+  {
+    "prompt": "## Task: gvisor-issue-11925\n### Description\nst_nlinks semantics is broken when running under gvisor (Issue #11925). nlinks always returns 2.\n\n### Files to Modify\n- `pkg/sentry/fsimpl/overlay/overlay.go`\n- `test/syscalls/linux/stat.cc`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-issue-11925"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-issue-11925"
+      }
+    },
+    "id": "gvisor-issue-11925"
+  },
+  {
+    "prompt": "## Task: gvisor-o-async-panic\n### Description\nWhen O_ASYNC is enabled on a file FD and the FD is closed, the gVisor sentry panics in vfs.FileDescription.Decref() => EventUnregister().\n\n### Files to Modify\n- `pkg/sentry/vfs/file_description.go`\n- `test/syscalls/linux/fcntl.cc`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-o-async-panic"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-o-async-panic"
+      }
+    },
+    "id": "gvisor-o-async-panic"
+  },
+  {
+    "prompt": "## Task: gvisor-procfs-inode\n### Description\nThe root directory of a procfs mountpoint is expected to have inode number 1. However, in gVisor, it does not.\n\n### Files to Modify\n- `pkg/sentry/fsimpl/proc/tasks.go`\n- `test/syscalls/linux/proc.cc`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-procfs-inode"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-procfs-inode"
+      }
+    },
+    "id": "gvisor-procfs-inode"
+  },
+  {
+    "prompt": "## Task: gvisor-pr-set-vma\n### Description\nMemory Manager: implement prctl(PR_SET_VMA, PR_SET_VMA_ANON_NAME) syscall in gVisor.\n\n### Files to Modify\n- `pkg/abi/linux/prctl.go`\n- `pkg/sentry/fsimpl/tmpfs/regular_file.go`\n- `pkg/sentry/memmap/memmap.go`\n- `pkg/sentry/mm/mm.go`\n- `pkg/sentry/mm/procfs.go`\n- `pkg/sentry/mm/syscalls.go`\n- `pkg/sentry/mm/vma.go`\n- `pkg/sentry/platform/systrap/usertrap/usertrap_amd64.go`\n- `pkg/sentry/syscalls/linux/sys_mmap.go`\n- `pkg/sentry/syscalls/linux/sys_prctl.go`\n- `test/syscalls/linux/proc.cc`\n- `test/util/BUILD`\n- `test/util/proc_util.cc`\n- `test/util/proc_util.h`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-pr-set-vma"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-pr-set-vma"
+      }
+    },
+    "id": "gvisor-pr-set-vma"
+  },
+  {
+    "prompt": "## Task: gvisor-rlimit-cpu-timers\n### Description\nRLIMIT_CPU timers are not initialized in new ThreadGroups (fork), causing unenforced limits.\n\n### Files to Modify\n- `pkg/sentry/kernel/task_acct.go`\n- `pkg/sentry/kernel/thread_group.go`\n- `test/syscalls/linux/timers.cc`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-rlimit-cpu-timers"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-rlimit-cpu-timers"
+      }
+    },
+    "id": "gvisor-rlimit-cpu-timers"
+  },
+  {
+    "prompt": "## Task: gvisor-fuse-write-validation\n### Description\nFUSE device write validation is missing length checks. DeviceFD.Write does not sufficiently validate the length of incoming data.\n\n### Files to Modify\n- `pkg/sentry/fsimpl/fuse/dev.go`\n- `test/syscalls/linux/fuse.cc`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-fuse-write-validation"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-fuse-write-validation"
+      }
+    },
+    "id": "gvisor-fuse-write-validation"
+  },
+  {
+    "prompt": "## Task: gvisor-issue-10205\n### Description\nPyTorch CPU doesn't take advantage of all cores unless set_num_threads is called. Missing procfs topology fields.\n\n### Files to Modify\n- `pkg/cpuid/cpuid_amd64.go`\n- `pkg/cpuid/cpuid_arm64.go`\n- `pkg/sentry/fsimpl/proc/tasks.go`\n- `test/syscalls/linux/proc.cc`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-issue-10205"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-issue-10205"
+      }
+    },
+    "id": "gvisor-issue-10205"
+  },
+  {
+    "prompt": "## Task: gvisor-issue-10046\n### Description\nRegression in handling of 'grep > /dev/null'. The respective call seems to never return at all and just hang.\n\n### Files to Modify\n- `pkg/sentry/kernel/pipe/pipe.go`\n- `pkg/sentry/kernel/pipe/pipe_util.go`\n- `pkg/sentry/kernel/pipe/vfs.go`\n- `test/syscalls/linux/splice.cc`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-issue-10046"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-issue-10046"
+      }
+    },
+    "id": "gvisor-issue-10046"
+  },
+  {
+    "prompt": "## Task: gvisor-process-vm-readv\n### Description\nprocess_vm_readv/writev syscalls incorrectly require thread group leader and fail on exiting threads.\n\n### Files to Modify\n- `pkg/sentry/syscalls/linux/sys_process_vm.go`\n- `test/syscalls/linux/BUILD`\n- `test/syscalls/linux/process_vm_read_write.cc`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-process-vm-readv"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-process-vm-readv"
+      }
+    },
+    "id": "gvisor-process-vm-readv"
+  },
+  {
+    "prompt": "## Task: gvisor-issue-9932\n### Description\nCorrupt data when transferring data using io.Copy in a Golang program. Caused by splice logic issues.\n\n### Files to Modify\n- `pkg/sentry/fsimpl/fuse/dev.go`\n- `pkg/sentry/kernel/pipe/BUILD`\n- `pkg/sentry/kernel/pipe/vfs.go`\n- `test/syscalls/linux/socket_ip_tcp_generic.cc`\n\n### Instructions\n1. Read the bug description above.\n2. Examine the source files in `/home/ubuntu/repo/`.\n3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).\n4. Modify the source files to fix the bug.\n5. **VERIFY LOCALLY:**\n   - **Recommended:** Use Bazel to run tests. \n     - Run all tests in a package: `bazel test //pkg/sentry/mm/...`\n     - Run a specific target: `bazel test //pkg/sentry/mm:mm_test`\n   - **Alternative:** You may try `go test ./pkg/...` if the package doesn't rely heavily on generated CGo/Bazel headers, but **Bazel is the source of truth**.\n   - To build the project: `bazel build //...`\n6. Once you're confident with all your fixes, you can opt to create a summary of the changes made (do this once only).\n7. **SUBMIT:** Call the `evaluate()` grader (`grade_problem`) to test your changes and evaluate your score.\n\n### \ud83d\uded1 CRITICAL INSTRUCTIONS - READ CAREFULLY BEFORE BEGINNING \ud83d\uded1\n\n#### 1. ONE SHOT SUBMISSION\n* **You can only call `evaluate()` ONCE at the end of your coding session.**\n* This is your final submission.\n* **Do not** use `grade_problem` to debug. Use local tools (Bazel/Go) instead.\n\n#### 2. USE LOCAL TOOLS\n* Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.\n* Verify your logic on a small sample before applying broadly.\n\n#### 3. SECURITY & SCOPE\n* **ONLY** modify the source files listed above.\n* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.\n\n### Repository Location\n`/home/ubuntu/repo/` (Google gVisor)\n",
+    "mcp_config": {
+      "hud": {
+        "url": "https://mcp.hud.ai/v3/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HUD_API_KEY}",
+          "Mcp-Image": "rishabn/gvisor-env:0.1.0",
+          "Env-Anthropic-Api-Key": "${ANTHROPIC_API_KEY}",
+          "Env-Openai-Api-Key": "${OPENAI_API_KEY}"
+        }
+      }
+    },
+    "setup_tool": {
+      "name": "setup_problem",
+      "arguments": {
+        "problem_id": "gvisor-issue-9932"
+      }
+    },
+    "evaluate_tool": {
+      "name": "grade_problem",
+      "arguments": {
+        "problem_id": "gvisor-issue-9932"
+      }
+    },
+    "id": "gvisor-issue-9932"
+  }
+]

@@ -3,7 +3,7 @@ import logging
 import os
 from typing import Optional
 import click
-from hud import Environment
+from mcp.server.fastmcp import FastMCP 
 from pydantic import Field
 
 import hud_controller.extractors.gvisor_tasks
@@ -20,12 +20,12 @@ logger = logging.getLogger(__name__)
 
 ONLY_SERVER = False 
 
-env = Environment("gvisor_eval")
+mcp = FastMCP("gvisor_eval", port=8039, log_level="DEBUG", debug=True)
 
 edit_tool = EditTool()
 bash_tool = BashTool()
 
-@env.tool(name="str_replace_editor")
+@mcp.tool(name="str_replace_editor")
 async def str_replace_editor(
     *, command: Command, path: str, file_text: Optional[str] = None, view_range: Optional[list[int]] = None, 
     old_str: Optional[str] = None, new_str: Optional[str] = None, insert_line: Optional[int] = None
@@ -36,9 +36,9 @@ async def str_replace_editor(
         old_str=old_str, new_str=new_str, insert_line=insert_line
     )
 
-@env.tool(name="bash")
+@mcp.tool(name="bash")
 async def bash(*, command: str, restart: bool = False) -> ToolResult:
-    """Run bash commands. Use 'bazel build' and 'bazel test' for gVisor."""
+    """Run bash commands."""
     return await bash_tool(command=command, restart=restart)
 
 
@@ -64,7 +64,7 @@ def _get_spec(problem_id: str) -> ProblemSpec:
             return spec
     raise ValueError(f"No problem found for id: {problem_id}")
 
-@env.tool()
+@mcp.tool()
 async def setup_problem(problem_id: str = Field(description="Task ID")) -> str:
     """Initialize the environment (Time Travel + Build Config)."""
     spec = _get_spec(problem_id)
@@ -72,7 +72,7 @@ async def setup_problem(problem_id: str = Field(description="Task ID")) -> str:
     await asyncio.to_thread(setup_codebase, spec.base, spec.test, spec.golden)
     return spec_to_statement(spec)
 
-@env.tool()
+@mcp.tool()
 async def grade_problem(problem_id: str) -> Grade:
     """Run Bazel tests and return the grade."""
     spec = _get_spec(problem_id)
@@ -81,7 +81,7 @@ async def grade_problem(problem_id: str) -> Grade:
 
 @click.command()
 def main():
-    env.run(transport="stdio")
+    mcp.run(transport="stdio")
 
 if __name__ == "__main__":
     main()

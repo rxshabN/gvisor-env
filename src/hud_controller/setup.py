@@ -59,6 +59,7 @@ def setup_codebase(base: str, test: str, golden: str):
     logger.info("=" * 50)
     
     try:
+        subprocess_run(["bazel", "shutdown"], cwd=repo_path, check=False)
         logger.info("Cleaning workspace...")
         if os.path.exists(repo_path):
             subprocess_run(f"rm -rf {repo_path}/*", shell=True)
@@ -78,6 +79,38 @@ def setup_codebase(base: str, test: str, golden: str):
                 f"tar -x -C {repo_path} 2>/dev/null || true"
             )
             subprocess_run(test_archive_cmd, shell=True)
+
+        logger.info("Configuring Bazel environment...")
+    
+        module_path = os.path.join(repo_path, "MODULE.bazel")
+        bazelrc_path = os.path.join(repo_path, ".bazelrc")
+        version_path = os.path.join(repo_path, ".bazelversion")
+
+        if os.path.exists(module_path):
+            logger.info("Detected Modern gVisor (Bzlmod). configuring for Bazel 8...")
+            # Ensure Bzlmod is enabled
+            if os.path.exists(bazelrc_path):
+                subprocess_run(["sed", "-i", "s/noenable_bzlmod/enable_bzlmod/g", bazelrc_path])
+            
+            # Remove any pinned version to let Bazelisk pick the latest/repo default
+            if os.path.exists(version_path):
+                os.remove(version_path)
+                
+        else:
+            logger.info("Detected Legacy gVisor (WORKSPACE). Configuring for Bazel 7...")
+            # 1. Force Legacy Config in .bazelrc
+            if os.path.exists(bazelrc_path):
+                subprocess_run(["sed", "-i", "s/enable_bzlmod/noenable_bzlmod/g", bazelrc_path])
+            
+            with open(bazelrc_path, "a") as f:
+                f.write("\nbuild --noenable_bzlmod\n")
+                f.write("common --noenable_bzlmod\n")
+                f.write("common --enable_workspace\n") # Required for Bazel 7/8 compat
+
+            # 2. PIN BAZEL VERSION to 7.2.0
+            # This fixes the 'auto_configure_fail' C++ toolchain error seen in logs
+            with open(version_path, "w") as f:
+                f.write("7.2.0\n")
         
         logger.info("Initializing clean git repo for agent...")
         

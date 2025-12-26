@@ -20,7 +20,7 @@ The following files need to be fixed:
 1. Read the bug description above.
 2. Examine the source files in `/home/ubuntu/repo/`.
 3. Analyze the test files. In gVisor, tests are defined in `BUILD` files alongside the Go code (e.g., `go_test` rules).
-4. Modify the source files to fix the bug.
+4. Fix the bug.
 5. **VERIFY LOCALLY:**
    - **Recommended:** Use Bazel to run tests. 
      - Run all tests in a package: `bazel test //pkg/sentry/mm/...`
@@ -40,10 +40,6 @@ The following files need to be fixed:
 #### 2. USE LOCAL TOOLS
 * Use the bash tool to run `bazel test` or `bazel build` as much as you need before submitting.
 * Verify your logic on a small sample before applying broadly.
-
-#### 3. SECURITY & SCOPE
-* **ONLY** modify the source files listed above.
-* **DO NOT** touch `go.mod`, `go.sum`, `BUILD` files (unless necessary for the fix), hidden `.git` directories, or build scripts.
 
 ### Repository Location
 `/home/ubuntu/repo/` (Google gVisor)
@@ -89,8 +85,7 @@ def main():
                         "run", 
                         "--rm", 
                         "-i", 
-                        "--network", "none", 
-                        "-v", f"{cwd}/src/hud_controller/extractors:/evaluation/src/hud_controller/extractors",
+                        "-v", f"C:/Users/nagwa/OneDrive/Desktop/Coding/MangoDesk/gvisor-env/src/hud_controller/extractors:/evaluation/src/hud_controller/extractors",
                         "gvisor-env:latest"
                     ]
                 }

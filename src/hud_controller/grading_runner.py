@@ -82,22 +82,23 @@ class GradingRunner:
         
         targets = set()
         for filepath in self.test_files:
-            if filepath.endswith('.go'):
+            # Handle Go and C++ source/test files
+            if filepath.endswith(('.go', '.cc', '.h', '.s')):
                 directory = os.path.dirname(filepath)
                 if directory:
-                    pkg_name = os.path.basename(directory)
-                    targets.add(f"//{directory}:{pkg_name}_test")
-                    targets.add(f"//{directory}/...")
+                    if directory.startswith("./"):
+                        directory = directory[2:]
+                    
+                    # --- FIX: Redirect syscall binary paths to the actual test wrapper ---
+                    if directory.startswith("test/syscalls/linux"):
+                        # The runnable tests are in the parent directory
+                        targets.add("//test/syscalls:all")
+                    else:
+                        # Standard logic for other packages
+                        targets.add(f"//{directory}:all") 
+                        targets.add(f"//{directory}/...")
         
-        final_targets = []
-        for target in sorted(targets):
-            parent = target.rsplit(":", 1)[0] + "/..."
-            if parent not in targets:
-                final_targets.append(target)
-            elif target.endswith("/..."):
-                final_targets.append(target)
-        
-        return final_targets if final_targets else ["//pkg/..."]
+        return sorted(list(targets)) if targets else ["//pkg/..."]
 
     def _run_tests(self) -> tuple[str, float, float]:
         """Run Bazel tests and collect results."""
@@ -110,11 +111,17 @@ class GradingRunner:
         xml_output_dir.mkdir(exist_ok=True)
         
         cmd = [
-            "bazel", "test",
+            "bazel", 
+            "test",
             "--test_output=errors",
-            f"--test_summary=detailed",
+            "--test_summary=detailed",
             "--keep_going",
             "--nocache_test_results",
+            "--nokeep_state_after_build",
+            "--test_verbose_timeout_warnings",
+            "--nobuild_runfile_links",
+            "--color=no",
+            "--curses=no",
         ] + targets
         
         logger.info(f"Running: {' '.join(cmd)}")
@@ -142,36 +149,37 @@ class GradingRunner:
     def _parse_bazel_output(self, stdout: str, stderr: str, returncode: int) -> tuple[float, str]:
         """Parse Bazel test output to extract pass/fail counts."""
         
-        passed = 0
-        failed = 0
-        
-        # Pattern for test results
-        pass_pattern = r'//[^\s]+\s+PASSED'
-        fail_pattern = r'//[^\s]+\s+FAILED'
-        
         combined = stdout + "\n" + stderr
         
-        passed = len(re.findall(pass_pattern, combined))
-        failed = len(re.findall(fail_pattern, combined))
+        # Robust regex for finding test target status
+        # Example: //pkg/sentry/vfs:file_description_test   PASSED in 0.4s
+        test_regex = r'(\/\/[a-zA-Z0-9_\-\/\.:]+)\s+(PASSED|FAILED|TIMEOUT|ERROR)'
         
+        matches = re.findall(test_regex, combined)
+        
+        passed_tests = set()
+        failed_tests = set()
+        
+        for target, status in matches:
+            if status == "PASSED":
+                passed_tests.add(target)
+            else:
+                failed_tests.add(target)
+        
+        passed = len(passed_tests)
+        failed = len(failed_tests)
         total = passed + failed
         
         if total == 0:
-            # Fallback: check return code
             if returncode == 0:
                 score = 1.0
-                passed = 1
-                total = 1
             else:
                 score = 0.0
-                failed = 1
-                total = 1
         else:
             score = passed / total
         
-        logger.info(f"Bazel Test Results: {passed}/{total} targets passed")
+        logger.info(f"Bazel Test Analysis: {passed} Passed, {failed} Failed. Score: {score}")
         
-        # Generate synthetic JUnit XML
         junit_xml = self._generate_junit_from_bazel(combined, passed, failed)
         
         return score, junit_xml
@@ -179,7 +187,6 @@ class GradingRunner:
     def _generate_junit_from_bazel(self, output: str, passed: int, failed: int) -> str:
         """Generate JUnit XML from Bazel output."""
         
-        # Extract individual test results
         test_cases = []
         
         # Find PASSED tests
@@ -216,7 +223,6 @@ class GradingRunner:
             try:
                 with open(xml_file) as f:
                     content = f.read()
-                    # Strip XML declaration for merging
                     content = content.replace('<?xml version="1.0" encoding="UTF-8"?>', '')
                     xml_parts.append(content)
             except Exception as e:

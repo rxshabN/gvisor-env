@@ -51,13 +51,17 @@ RUN git clone https://github.com/google/gvisor.git /home/ubuntu/repo && \
 
 WORKDIR /home/ubuntu/repo
 
+RUN mkdir -p /home/ubuntu/.cache/bazel-disk \
+    && chown -R ubuntu:ubuntu /home/ubuntu/.cache/bazel-disk
+
+RUN echo "build --disk_cache=/home/ubuntu/.cache/bazel-disk" >> /home/ubuntu/.bazelrc
+RUN echo "test --disk_cache=/home/ubuntu/.cache/bazel-disk" >> /home/ubuntu/.bazelrc
+
 USER ubuntu
 
 RUN bazel version
-
-RUN bazel fetch --keep_going //pkg/... //test/... //runsc/... 2>&1 || true
-
-RUN bazel build --keep_going //runsc:runsc 2>&1 || true
+RUN bazel fetch --keep_going //runsc:runsc //pkg/sentry/... //test/syscalls/... 2>&1 || true
+RUN bazel build --keep_going //runsc:runsc //pkg/sentry/... //test/syscalls/... 2>&1 || true
 
 USER root
 

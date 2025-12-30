@@ -33,6 +33,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="1",
@@ -81,6 +82,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="3",
@@ -129,6 +131,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="2",
@@ -177,6 +180,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="5",
@@ -225,6 +229,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="4",
@@ -273,6 +278,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="2",
@@ -321,6 +327,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="5",
@@ -369,6 +376,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="3",
@@ -417,6 +425,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="4",
@@ -465,6 +474,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="4",
@@ -523,6 +533,8 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="3",
@@ -573,6 +585,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="3",
@@ -630,6 +643,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="1",
@@ -682,6 +696,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="4",
@@ -747,6 +762,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="4",
@@ -800,6 +816,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="5",
@@ -864,6 +881,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="2",
@@ -913,6 +931,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="1",
@@ -974,6 +993,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="1",
@@ -1034,6 +1054,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="5",
@@ -1090,6 +1111,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="5",
@@ -1144,6 +1166,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="4",
@@ -1199,6 +1222,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="5",
@@ -1250,6 +1274,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="3",
@@ -1298,6 +1323,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="1",
@@ -1351,6 +1377,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="2",
@@ -1401,6 +1428,7 @@ Instructions:
 CRITICAL RULES (READ CAREFULLY BEFORE BEGINNING):
 - DIRECT EDITING: Use `str_replace_editor` or `sed` to edit files directly.
 - **USE LOCAL TOOLS:** Use the bash tool to run `bazel build` and `bazel test` as much as you need before submitting.
+- DO NOT ADD ANY TIMEOUTS TO THE BAZEL BUILD/TEST COMMANDS USED FOR LOCAL VERIFICATION. LET IT TAKE ITS TIME TO COMPLETE.
 """,
     hints=[],
     difficulty="2",

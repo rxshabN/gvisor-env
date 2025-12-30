@@ -1,0 +1,130 @@
+version: '1.2'
+images:
+  local: gvisor-env:0.1.0
+  full: gvisor-env:0.1.0@sha256:c18312c48d03f47c1fa65a0621c6a10f11036c6e143b15964794437664a1dd2a
+  pushed: rishabn/gvisor-env:v7.0
+build:
+  generatedAt: 2025-12-28T18:13:51.747114+00:00Z
+  hudVersion: 0.4.74
+  directory: gvisor-env
+  version: 0.1.0
+  sourceHash: 4b826a26e3e81db0c34789935d192457aab0565b612bef9b36f3ae2c126bb5fb
+  baseImage: ubuntu:24.04
+  platform: linux/amd64
+  sourceFiles:
+  - Dockerfile
+  - pyproject.toml
+environment:
+  initializeMs: 2637
+  toolCount: 4
+  runtime:
+    python: 3.12.3
+    cuda: null
+    cudnn: null
+    pytorch: null
+  internalToolCount: 0
+  variables:
+    _note: You can edit this section to add or modify environment variables. Provided
+      variables will be used when running the environment.
+    required:
+    - ANTHROPIC_API_KEY
+    - HUD_API_KEY
+    - HUD_CLIENT_TIMEOUT
+    - OPENAI_API_KEY
+tools:
+- name: str_replace_editor
+  description: Edit files using string replacement. Use absolute paths.
+  inputSchema:
+    properties:
+      command:
+        enum:
+        - view
+        - create
+        - str_replace
+        - insert
+        - undo_edit
+        title: Command
+        type: string
+      path:
+        title: Path
+        type: string
+      file_text:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+        title: File Text
+      view_range:
+        anyOf:
+        - items:
+            type: integer
+          type: array
+        - type: 'null'
+        default: null
+        title: View Range
+      old_str:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+        title: Old Str
+      new_str:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+        title: New Str
+      insert_line:
+        anyOf:
+        - type: integer
+        - type: 'null'
+        default: null
+        title: Insert Line
+    required:
+    - command
+    - path
+    title: str_replace_editorArguments
+    type: object
+- name: bash
+  description: Run bash commands.
+  inputSchema:
+    properties:
+      command:
+        title: Command
+        type: string
+      restart:
+        default: false
+        title: Restart
+        type: boolean
+    required:
+    - command
+    title: bashArguments
+    type: object
+- name: setup_problem
+  description: Initialize the environment (Time Travel + Build Config).
+  inputSchema:
+    properties:
+      problem_id:
+        description: Task ID
+        title: Problem Id
+        type: string
+    required:
+    - problem_id
+    title: setup_problemArguments
+    type: object
+- name: grade_problem
+  description: Run Bazel tests and return the grade.
+  inputSchema:
+    properties:
+      problem_id:
+        title: Problem Id
+        type: string
+    required:
+    - problem_id
+    title: grade_problemArguments
+    type: object
+push:
+  source: gvisor-env:0.1.0
+  pushedAt: '2025-12-29T13:00:29.461805Z'
+  registry: docker.io
+  image_with_tag: rishabn/gvisor-env:v7.0

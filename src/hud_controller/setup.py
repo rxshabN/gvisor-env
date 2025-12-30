@@ -59,8 +59,6 @@ def setup_codebase(base: str, test: str, golden: str):
     logger.info("=" * 50)
     
     try:
-        subprocess_run(["bazel", "shutdown"], cwd=repo_path, check=False)
-        logger.info("Cleaning workspace...")
         if os.path.exists(repo_path):
             subprocess_run(f"rm -rf {repo_path}/*", shell=True)
             subprocess_run(f"rm -rf {repo_path}/.* 2>/dev/null || true", shell=True)
@@ -128,17 +126,23 @@ def setup_codebase(base: str, test: str, golden: str):
         )
         
         subprocess_run(["chown", "-R", "ubuntu:ubuntu", repo_path])
-        
+
+        # 6. WARM UP CACHE (The most important step)
+        logger.info("Warming up Bazel cache...")
+        # We build the Sentry (kernel) and generic syscall tests. 
+        # This aligns the analysis cache with the current commit using the disk artifacts.
+        try:
+            subprocess_run(
+                ["bazel", "build", "--keep_going", "//pkg/sentry/...", "//test/syscalls/..."],
+                cwd=repo_path,
+                check=False
+            )
+            logger.info("Cache warm-up complete.")
+        except Exception:
+            logger.warning("Cache warm-up finished with some errors (expected on buggy commit).")
+
         logger.info("=" * 50)
         logger.info("SETUP COMPLETE")
-        logger.info("=" * 50)
-        logger.info(f"   Workspace: {repo_path}")
-        logger.info("   ")
-        logger.info("   Agent instructions:")
-        logger.info("   • Read tests in *_test.go files to understand expected behavior")
-        logger.info("   • Modify source files to fix the bug")
-        logger.info("   • Call evaluate() when done")
-        logger.info("   • DO NOT run go test manually (use evaluate)")
         
     except Exception as e:
         logger.error(f"Setup failed: {e}")

@@ -10,6 +10,8 @@ import re
 
 logger = logging.getLogger(__name__)
 
+# Maximum characters to return in the JUnit XML payload to avoid 413 errors
+MAX_XML_OUTPUT_CHARS = 100_000  # 100KB limit for LLM context
 
 class GradingRunner:
     """Handles the grading workflow for gVisor (Go/Bazel) tasks."""
@@ -38,25 +40,6 @@ class GradingRunner:
         self.repo_path = os.environ.get("REPO_PATH", "/home/ubuntu/repo")
         self.build_dir = Path(self.repo_path)
         self.secure_git = os.environ.get("SECURE_GIT_DIR", "/evaluation/secure_git/repo.git")
-
-    def _format_junit_xml(self, test_name: str, message: str, stdout: str, stderr: str) -> str:
-        """Generate JUnit XML for error cases."""
-        def escape(s):
-            return (s.replace("&", "&amp;")
-                      .replace("<", "&lt;")
-                      .replace(">", "&gt;")
-                      .replace('"', "&quot;"))
-        
-        return f"""<?xml version="1.0" encoding="UTF-8"?>
-<testsuites>
-  <testsuite name="{escape(test_name)}" tests="1" failures="1" errors="0" skipped="0">
-    <testcase classname="{escape(test_name)}" name="test" time="0.0">
-      <failure type="TestFailure">{escape(message)}</failure>
-      <system-out>{escape(stdout[:5000])}</system-out>
-      <system-err>{escape(stderr[:5000])}</system-err>
-    </testcase>
-  </testsuite>
-</testsuites>"""
 
     def _reset_test_files(self):
         """Anti-cheat: Reset test files from golden commit."""
@@ -134,10 +117,10 @@ class GradingRunner:
         )
         
         if result.stdout:
-            logger.info(f"--- Bazel stdout ---")
+            logger.info(f"--- Bazel stdout (last 100 lines) ---")
             logger.info(result.stdout[-5000:])
         if result.stderr:
-            logger.warning(f"--- Bazel stderr ---")
+            logger.warning(f"--- Bazel stderr (last 100 lines) ---")
             logger.warning(result.stderr[-5000:])
         
         duration = time.time() - start_time
@@ -180,58 +163,51 @@ class GradingRunner:
         
         logger.info(f"Bazel Test Analysis: {passed} Passed, {failed} Failed. Score: {score}")
         
-        junit_xml = self._generate_junit_from_bazel(combined, passed, failed)
+        junit_xml = self._generate_junit_from_bazel(combined, passed, failed, failed_tests)
         
         return score, junit_xml
 
-    def _generate_junit_from_bazel(self, output: str, passed: int, failed: int) -> str:
-        """Generate JUnit XML from Bazel output."""
+    def _generate_junit_from_bazel(self, output: str, passed: int, failed: int, failed_targets: set) -> str:
+        """Generate optimized JUnit XML from Bazel output. Only details failures."""
         
         test_cases = []
         
-        # Find PASSED tests
-        for match in re.finditer(r'(//[^\s]+)\s+PASSED\s+in\s+([\d.]+)s', output):
-            target, duration = match.groups()
-            test_cases.append(f'''    <testcase classname="{target}" name="test" time="{duration}"/>''')
-        
-        # Find FAILED tests
-        for match in re.finditer(r'(//[^\s]+)\s+FAILED\s+in\s+([\d.]+)s', output):
-            target, duration = match.groups()
+        # Only create detailed entries for FAILED tests to save space
+        for match in re.finditer(r'(//[^\s]+)\s+(FAILED|TIMEOUT|ERROR)\s+in\s+([\d.]+)s', output):
+            target, status, duration = match.groups()
+            
+            # Try to capture the error log for this target if available in output
+            error_log = "Check logs for details."
+            log_match = re.search(fr'FAIL: {re.escape(target)} \(see (.*?)\)', output)
+            if log_match:
+                log_file = log_match.group(1)
+                error_log = f"Log file: {log_file}"
+
             test_cases.append(f'''    <testcase classname="{target}" name="test" time="{duration}">
-      <failure type="TestFailure">Test failed</failure>
+      <failure type="{status}">{error_log}</failure>
     </testcase>''')
         
+        # Add a summary test case for all passing tests
+        if passed > 0:
+            test_cases.append(f'''    <testcase classname="global" name="{passed}_tests_passed" time="0.0"/>''')
+
         total = passed + failed
         
-        return f'''<?xml version="1.0" encoding="UTF-8"?>
+        xml_content = f'''<?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
   <testsuite name="bazel_tests" tests="{total}" failures="{failed}" errors="0" skipped="0">
 {chr(10).join(test_cases)}
   </testsuite>
 </testsuites>'''
 
-    def _try_collect_bazel_xml(self) -> str | None:
-        """Try to collect JUnit XML from Bazel's testlogs."""
-        testlogs = Path(self.repo_path) / "bazel-testlogs"
-        
-        if not testlogs.exists():
-            return None
-        
-        xml_parts = []
-        
-        for xml_file in testlogs.rglob("test.xml"):
-            try:
-                with open(xml_file) as f:
-                    content = f.read()
-                    content = content.replace('<?xml version="1.0" encoding="UTF-8"?>', '')
-                    xml_parts.append(content)
-            except Exception as e:
-                logger.warning(f"Failed to read {xml_file}: {e}")
-        
-        if xml_parts:
-            return '<?xml version="1.0" encoding="UTF-8"?>\n<testsuites>\n' + '\n'.join(xml_parts) + '\n</testsuites>'
-        
-        return None
+        # HARD LIMIT: Truncate if still too large (though unlikely with this optimization)
+        if len(xml_content) > MAX_XML_OUTPUT_CHARS:
+            xml_content = xml_content[:MAX_XML_OUTPUT_CHARS] + "\n... [TRUNCATED] ..."
+
+        return xml_content
+
+    # Removed _try_collect_bazel_xml because it recursively cat's all XML files
+    # which causes the 50MB payload issue. The summary XML generated above is sufficient.
 
     def run_grading(self) -> tuple[float, dict]:
         """Run the complete grading workflow."""
@@ -255,11 +231,6 @@ class GradingRunner:
 
             # Run tests
             junit_xml, test_duration, score = self._run_tests()
-            
-            # Try to get more detailed XML from Bazel
-            detailed_xml = self._try_collect_bazel_xml()
-            if detailed_xml:
-                junit_xml = detailed_xml
             
             total_duration = time.time() - total_start
             

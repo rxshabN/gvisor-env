@@ -53,23 +53,16 @@ def setup_codebase(base: str, test: str, golden: str):
     secure_git = os.environ.get("SECURE_GIT_DIR", "/evaluation/secure_git/repo.git")
     
     logger.info("=" * 50)
-    logger.info(f"SETTING UP GO TASK")
-    logger.info(f"   Buggy commit: {base[:8]}")
-    logger.info(f"   Golden commit: {golden[:8] if golden else 'N/A'}")
+    logger.info(f"SETTING UP GO TASK (Baked Image Strategy)")
+    logger.info(f"   Image State: {base[:8]} (Pre-Built)")
     logger.info("=" * 50)
     
     try:
-        if os.path.exists(repo_path):
-            subprocess_run(f"rm -rf {repo_path}/*", shell=True)
-            subprocess_run(f"rm -rf {repo_path}/.* 2>/dev/null || true", shell=True)
-        else:
-            os.makedirs(repo_path, exist_ok=True)
+        # 1. SKIP REPO WIPE
+        # The repo is already there, populated, and built. Do not delete it.
 
-        logger.info(f"Extracting source at buggy commit {base[:8]}...")
-        
-        archive_cmd = f"git --git-dir={secure_git} archive {base} | tar -x -C {repo_path}"
-        subprocess_run(archive_cmd, shell=True)
-        
+        # 2. Inject Golden Tests
+        # We overlay the tests from the golden commit onto the existing repo
         if golden:
             logger.info(f"Injecting tests from golden commit {golden[:8]}...")
             test_archive_cmd = (
@@ -78,78 +71,27 @@ def setup_codebase(base: str, test: str, golden: str):
             )
             subprocess_run(test_archive_cmd, shell=True)
 
-        logger.info("Configuring Bazel environment...")
-    
-        module_path = os.path.join(repo_path, "MODULE.bazel")
-        bazelrc_path = os.path.join(repo_path, ".bazelrc")
-        version_path = os.path.join(repo_path, ".bazelversion")
-
-        if os.path.exists(module_path):
-            logger.info("Detected Modern gVisor (Bzlmod). configuring for Bazel 8...")
-            # Ensure Bzlmod is enabled
-            if os.path.exists(bazelrc_path):
-                subprocess_run(["sed", "-i", "s/noenable_bzlmod/enable_bzlmod/g", bazelrc_path])
-            
-            # Remove any pinned version to let Bazelisk pick the latest/repo default
-            if os.path.exists(version_path):
-                os.remove(version_path)
-                
-        else:
-            logger.info("Detected Legacy gVisor (WORKSPACE). Configuring for Bazel 7...")
-            # 1. Force Legacy Config in .bazelrc
-            if os.path.exists(bazelrc_path):
-                subprocess_run(["sed", "-i", "s/enable_bzlmod/noenable_bzlmod/g", bazelrc_path])
-            
-            with open(bazelrc_path, "a") as f:
-                f.write("\nbuild --noenable_bzlmod\n")
-                f.write("common --noenable_bzlmod\n")
-                f.write("common --enable_workspace\n") # Required for Bazel 7/8 compat
-
-            # 2. PIN BAZEL VERSION to 7.2.0
-            # This fixes the 'auto_configure_fail' C++ toolchain error seen in logs
-            with open(version_path, "w") as f:
-                f.write("7.2.0\n")
-        
-        logger.info("Initializing clean git repo for agent...")
-        
-        for item in Path(repo_path).rglob('.git'):
-            if item.is_dir():
-                shutil.rmtree(item)
-            elif item.is_file():
-                item.unlink()
-        
-        subprocess_run(["git", "init"], cwd=repo_path)
-        subprocess_run(["git", "add", "."], cwd=repo_path)
-        subprocess_run(
-            ["git", "commit", "-m", "Initial state (contains bug to fix)"],
-            cwd=repo_path
-        )
+        # 3. Initialize Git for the Agent
+        # The agent expects a git repo to work with (e.g. for creating patches)
+        logger.info("Initializing git environment for agent...")
+        if not os.path.exists(os.path.join(repo_path, ".git")):
+            subprocess_run(["git", "init"], cwd=repo_path)
+            subprocess_run(["git", "add", "."], cwd=repo_path)
+            subprocess_run(
+                ["git", "commit", "-m", "Initial state (Pre-built image)"],
+                cwd=repo_path
+            )
         
         subprocess_run(["chown", "-R", "ubuntu:ubuntu", repo_path])
 
-        # 6. WARM UP CACHE (The most important step)
-        logger.info("Warming up Bazel cache...")
-        # We build the Sentry (kernel) and generic syscall tests. 
-        # This aligns the analysis cache with the current commit using the disk artifacts.
-        try:
-            subprocess_run(
-                ["bazel", "build", "--keep_going", "//pkg/sentry/...", "//test/syscalls/..."],
-                cwd=repo_path,
-                check=False
-            )
-            logger.info("Cache warm-up complete.")
-        except Exception:
-            logger.warning("Cache warm-up finished with some errors (expected on buggy commit).")
-
         logger.info("=" * 50)
-        logger.info("SETUP COMPLETE")
+        logger.info("SETUP COMPLETE (Instant Start)")
         
     except Exception as e:
         logger.error(f"Setup failed: {e}")
         raise
 
 async def default_setup(template: dict[str, Any]) -> None:
-    """Default setup function that initializes the environment for coding tasks."""
     logger.info("=== ENVIRONMENT SETUP ===")
     logger.info(f"Task: {template.get('id', 'unknown')}")
 

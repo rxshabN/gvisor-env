@@ -1,21 +1,21 @@
-version: '1.2'
+version: '1.3'
 images:
-  local: gvisor-env:0.1.0
-  full: gvisor-env:0.1.0@sha256:9706458d0b1872c029f69b60800999eff77611a5bf1c31fabecd72ba615c1642
-  pushed: rishabn/gvisor-env:v12.0
+  local: gvisor-env:0.1.1
+  full: gvisor-env:0.1.1@sha256:b054eccc769cf4338bfb73dc86ffeb19ac64f5a7a78b12ef04b0ceb9a367be45
+  pushed: null
 build:
-  generatedAt: 2026-01-11T10:02:52.031644+00:00Z
-  hudVersion: 0.4.74
+  generatedAt: 2026-01-15T21:20:34.985553+00:00Z
+  hudVersion: 0.5.9
   directory: gvisor-env
-  version: 0.1.0
-  sourceHash: b1103bfcde59c1542503db86b26482e662c0c5d0e5f50efaa031a442a6081102
+  version: 0.1.1
+  sourceHash: 7cea26c3ca077b2634f6f1bf37b96debba86c1262e4548558c1b57ab46eda837
   baseImage: ubuntu:24.04
   platform: linux/amd64
   sourceFiles:
   - Dockerfile
   - pyproject.toml
 environment:
-  initializeMs: 3368
+  initializeMs: 52336
   toolCount: 4
   runtime:
     python: 3.12.3
@@ -23,14 +23,6 @@ environment:
     cudnn: null
     pytorch: null
   internalToolCount: 0
-  variables:
-    _note: You can edit this section to add or modify environment variables. Provided
-      variables will be used when running the environment.
-    required:
-    - ANTHROPIC_API_KEY
-    - HUD_API_KEY
-    - HUD_CLIENT_TIMEOUT
-    - OPENAI_API_KEY
 tools:
 - name: str_replace_editor
   description: Edit files using string replacement. Use absolute paths.
@@ -123,8 +115,3 @@ tools:
     - problem_id
     title: grade_problemArguments
     type: object
-push:
-  source: gvisor-env:0.1.0
-  pushedAt: '2026-01-11T11:22:13.889222Z'
-  registry: docker.io
-  image_with_tag: rishabn/gvisor-env:v12.0
